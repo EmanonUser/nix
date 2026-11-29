@@ -15,15 +15,6 @@
             mountOptions = ["fmask=0077" "dmask=0077"];
           };
         };
-        nix = {
-          size = "20G";
-          content = {
-            type = "filesystem";
-            format = "ext4";
-            mountpoint = "/nix";
-            mountOptions = ["noatime"];
-          };
-        };
         persist = {
           size = "100%";
           content = {
@@ -32,6 +23,25 @@
             mountpoint = "/persist";
             mountOptions = ["noatime"];
           };
+        };
+      };
+    };
+  };
+
+  # /nix lives on its own 50GiB block volume (attached in flamme.tf) so it can
+  # be wiped and reinstalled independently of /persist.
+  disko.devices.disk.nixdata = {
+    type = "disk";
+    device = "/dev/disk/by-id/scsi-0QEMU_QEMU_HARDDISK_incus_nix";
+    content = {
+      type = "gpt";
+      partitions.nix = {
+        size = "100%";
+        content = {
+          type = "filesystem";
+          format = "ext4";
+          mountpoint = "/nix";
+          mountOptions = ["noatime"];
         };
       };
     };

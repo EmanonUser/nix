@@ -15,12 +15,12 @@ in {
 
   systemd.tmpfiles.rules = [
     "d /fern 0755 root root -"
-    "d /fern/emanonlab 0755 root root -"
-    "d /fern/emanonlab/dev 0755 ${username} users -"
   ];
 
-  fileSystems."/fern/emanonlab/dev" = {
-    device = "//${server}/dev";
+  # Mount fern's whole filesystem, not just the dev share, so the machine can
+  # reach every file the server exports.
+  fileSystems."/fern" = {
+    device = "//${server}/fern";
     fsType = "cifs";
     options = [
       "credentials=${config.age.secrets.fern-samba.path}"
