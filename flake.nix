@@ -2,8 +2,8 @@
   description = "Emanon's nix config";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
+    nixpkgs-stable.url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.zst";
 
     home-manager = {
       url = "github:nix-community/home-manager";
@@ -108,9 +108,8 @@
             inherit hostname;
             backupdPkg =
               (backupd.packages.${system}.default).overrideAttrs (old: {
-                # aws-lc-sys 0.45 demands a system AWS-LC when it detects one;
-                # force the source build, and give sqlx-macros libsqlite3.
-                preBuild = (old.preBuild or "") + "\nexport AWS_LC_SYS_USE_SYSTEM=0\n";
+                # sqlx-macros links libsqlite3 at build time; without it the
+                # proc-macro build fails with "cannot find -lsqlite3".
                 buildInputs = (old.buildInputs or []) ++ [pkgs.sqlite];
               });
             incusPkg = nixpkgs.legacyPackages.${system}.incus;

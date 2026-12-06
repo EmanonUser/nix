@@ -17,7 +17,7 @@
     lm_sensors
     vnstat
     powertop
-    nvtopPackages.intel
+    nvtop
     intel-media-driver
     vpl-gpu-rt
     libva-utils
