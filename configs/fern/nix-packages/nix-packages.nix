@@ -17,7 +17,8 @@
     lm_sensors
     vnstat
     powertop
-    nvtop
+    # nvtop (unstable) replaced nvtopPackages.intel (26.05)
+    (pkgs.nvtop or pkgs.nvtopPackages.intel)
     intel-media-driver
     vpl-gpu-rt
     libva-utils
