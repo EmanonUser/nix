@@ -23,6 +23,6 @@
     Exec=noctalia msg panel-toggle launcher
     Icon=noctalia
     Terminal=false
-    X-KDE-Shortcuts=Alt
+    X-KDE-Shortcuts=Meta
   '';
 }
