@@ -32,8 +32,11 @@
       la = "ls --color --group-directories-first -Alh --ignore='[^.]*'";
       ip = "ip --color=auto";
       grep = "grep --color";
-      nrs = "sudo nixos-rebuild switch --flake ~/nix/.#${hostname}";
-      nrb = "sudo nixos-rebuild build --flake ~/nix/.#${hostname}";
+      # `nixos-rebuild build` drops a `result` symlink in the CWD; the flake
+      # lives on a CIFS share, where symlinks are not supported, so run from
+      # \$HOME instead.
+      nrs = "(cd ~ && sudo nixos-rebuild switch --flake ~/nix/.#${hostname})";
+      nrb = "(cd ~ && sudo nixos-rebuild build --flake ~/nix/.#${hostname})";
       nu = "nix flake update";
     };
 

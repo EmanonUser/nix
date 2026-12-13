@@ -25,6 +25,7 @@ in {
       "file_mode=0644"
       "dir_mode=0755"
       "iocharset=utf8"
+      "mfsymlinks"
       "_netdev"
       "nofail"
       "noauto"
